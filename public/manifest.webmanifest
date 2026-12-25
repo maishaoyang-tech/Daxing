@@ -1,0 +1,19 @@
+{
+  "name": "永定湾导视系统构造交互说明",
+  "short_name": "导视构造",
+  "description": "一级导览与二级导视牌的 A 整板、B 内骨架构造交互模型。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dfe6df",
+  "theme_color": "#174f42",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
