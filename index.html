@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f42">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23175846'/%3E%3Cpath d='M15 44V20l18-8 16 9v23l-18 8z' fill='%2376ad45'/%3E%3Cpath d='m15 33 18-9 16 9-18 9z' fill='%23d8ed91'/%3E%3C/svg%3E">
+  <title>永定湾导视系统｜构造交互说明</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="title-group">
+        <h1>导视系统｜构造交互说明</h1>
+        <p>外形按 Rhino 原模型 · A 整板 / B 内骨架 <span>非施工图</span></p>
+      </div>
+      <a class="pdf-link" href="./永定湾-二级导视牌-R02.pdf" target="_blank" rel="noopener">对照原 PDF <b>↗</b></a>
+    </header>
+
+    <main class="workspace">
+      <aside class="control-panel">
+        <section class="control-section">
+          <h2>01 选择构造方案</h2>
+          <div class="segmented two" role="group" aria-label="选择构造方案">
+            <button data-scheme="A">A 整板支撑<br><small>无内部龙骨</small></button>
+            <button class="active" data-scheme="B">B 内骨架<br><small>独立落地首选</small></button>
+          </div>
+        </section>
+        <section class="control-section">
+          <h2>02 选择牌型</h2>
+          <div class="segmented three" role="group" aria-label="选择牌型">
+            <button class="active" data-type="human">人行二级<br><small>400 × 2000</small></button>
+            <button data-type="vehicle">车行二级<br><small>500 × 2000</small></button>
+            <button data-type="level1">一级导览<br><small>1500 × 1800</small></button>
+          </div>
+          <div class="thickness-readout">
+            <div><span>平面总厚</span><strong id="flat-value">39<small>mm</small></strong></div>
+            <div><span>凸板区总厚</span><strong id="raised-value">49<small>mm</small></strong></div>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2>03 怎么看</h2>
+          <div class="mode-grid" role="group" aria-label="查看方式">
+            <button class="active" data-mode="complete">完整外观</button>
+            <button data-mode="explode">爆炸拆解</button>
+            <button data-mode="steps">逐层装配</button>
+            <button data-mode="node">背锁节点</button>
+            <button data-mode="foundation">柱脚基础</button>
+          </div>
+        </section>
+
+        <section class="control-section layers-section">
+          <h2>04 单独看某一层</h2>
+          <label><input type="checkbox" data-layer="raised" checked><span class="swatch raised"></span><span>可拆凸板 <small>4mm</small></span></label>
+          <label><input type="checkbox" data-layer="face" checked><span class="swatch face"></span><span>满覆铝面板 <small>3mm</small></span></label>
+          <label><input type="checkbox" data-layer="isolation" checked><span class="swatch isolation"></span><span>前隔离垫套 <small>1mm</small></span></label>
+          <label><input type="checkbox" data-layer="frame" checked><span class="swatch frame"></span><span id="frame-layer-label">闭口钢内架 <small>Q235B</small></span></label>
+          <label><input type="checkbox" data-layer="rear" checked><span class="swatch rear"></span><span>铝后盖 <small>2mm</small></span></label>
+          <label><input type="checkbox" data-layer="shell" checked><span class="swatch shell"></span><span>内收侧壳 <small>厚度待深化</small></span></label>
+          <label><input type="checkbox" data-layer="base" checked><span class="swatch base"></span><span>柱脚与基础 <small>尺寸待核</small></span></label>
+        </section>
+      </aside>
+
+      <section class="viewer" aria-label="三维导视牌交互模型">
+        <div id="canvas-container"></div>
+        <div class="viewer-topbar">
+          <span id="mode-label">完整外观</span>
+          <div class="camera-presets" role="group" aria-label="视角">
+            <button data-view="perspective" class="active" title="透视">立体</button>
+            <button data-view="front" title="正视">正</button>
+            <button data-view="side" title="侧视">侧</button>
+            <button data-view="back" title="背视">背</button>
+          </div>
+        </div>
+        <div id="hotspot-layer"></div>
+        <div class="dimension-note" id="dimension-note">总宽 400mm · 总高 2000mm</div>
+        <div class="viewer-help">拖动旋转 · 滚轮缩放 · 点击绿色编号看连接</div>
+        <div class="model-caption"><strong id="model-name">人行导视牌</strong><span id="model-section">140 × 30 × 4mm 主构件试排</span></div>
+      </section>
+
+      <aside class="explain-panel">
+        <section class="explain-card">
+          <div class="eyebrow" id="explain-eyebrow">一句话理解</div>
+          <h2 id="explain-title">里面是钢龙骨，外面是薄铝板</h2>
+          <p id="explain-text">你的理解基本对。钢内架把力传到柱脚；3mm铝面板只负责外观，4mm七巧板凸板单独背锁，可以逐块拆换。</p>
+          <div class="plain-note" id="plain-note"><strong>注意</strong> 3mm背部净空是空的，不是一块板，也不能在这3mm里塞螺母。</div>
+          <div class="layer-formula" id="layer-formula"></div>
+        </section>
+
+        <section class="assembly-card">
+          <div class="assembly-head"><h2>装配顺序</h2><button id="assemble-reset">回到完整</button></div>
+          <div class="step-list" role="group" aria-label="装配步骤">
+            <button data-step="1"><b>1</b><span id="step1-label">先焊内骨架<small>主柱连续到柱脚</small></span></button>
+            <button data-step="2"><b>2</b><span id="step2-label">后盖、侧壳、隔离垫套<small>钢铝之间做绝缘</small></span></button>
+            <button data-step="3"><b>3</b><span>盖上3mm满覆面板<small>正面不见白边</small></span></button>
+            <button data-step="4"><b>4</b><span>装上七巧板凸板<small>背锁＋防脱，不靠胶</small></span></button>
+            <button data-step="5"><b>5</b><span>柱脚锚固与护罩<small>底板、锚栓藏进护罩</small></span></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="explode-control">
+        <label for="explode-range">拆解距离</label>
+        <input id="explode-range" type="range" min="0" max="100" value="0" aria-label="拆解距离">
+        <output id="explode-output">0%</output>
+      </div>
+      <div class="bottom-actions">
+        <span id="status-text">完整装配状态</span>
+        <button id="reset-button">复位模型</button>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="./src/scene.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
